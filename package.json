@@ -1,0 +1,78 @@
+{
+  "name": "chat-box",
+  "private": true,
+  "version": "0.0.0",
+  "type": "commonjs",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "nodemon --exec electron . --watch ./ --ext .js",
+    "electron:dev": "npm-run-all --parallel dev electron",
+    "electron:build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "axios": "^1.10.0",
+    "cheerio": "^1.1.2",
+    "duck-duck-scrape": "^2.2.7",
+    "element-plus": "^2.10.3",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.22",
+    "markdown-it": "^14.1.0",
+    "markdown-it-abbr": "^2.0.0",
+    "markdown-it-deflist": "^3.0.0",
+    "markdown-it-emoji": "^3.0.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-ins": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "markdown-it-plugin-mermaid": "^1.0.7",
+    "markdown-it-sub": "^2.0.0",
+    "markdown-it-sup": "^2.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^11.9.0",
+    "mitt": "^3.0.1",
+    "nodemon": "^3.1.10",
+    "npm-run-all": "^4.1.5",
+    "sass-embedded": "^1.89.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
+    "@esbuild-plugins/node-modules-polyfill": "^0.2.2",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "electron": "^36.4.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^6.3.5"
+  },
+  "build": {
+    "productName": "chat-box",
+    "appId": "chat-box",
+    "asar": true,
+    "directories": {
+      "output": "dist_electron/${version}"
+    },
+    "files": [
+      "dist",
+      "electron"
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "win": {
+      "icon": "./electron/log.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "ia32"
+          ]
+        }
+      ]
+    },
+    "linux": {}
+  }
+}
